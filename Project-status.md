@@ -15,5 +15,6 @@
       - [x] GENTER/GEXIT
       - [ ] MMU protections
   - [ ] APRR
+  - [ ] PAC
   - [ ] SART
   - [ ] DART
