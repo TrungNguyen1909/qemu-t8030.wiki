@@ -8,3 +8,12 @@
    - [x] NVMe
    - [ ] USB
    - [ ] Framebuffer
+
+- Hardware/Architecture security mitigations
+  - [x] VMSA_LOCK_EL1
+  - [ ] Guarded Execution (PPL GL1)
+      - [x] GENTER/GEXIT
+      - [ ] MMU protections
+  - [ ] APRR
+  - [ ] SART
+  - [ ] DART
