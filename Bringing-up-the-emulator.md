@@ -1,6 +1,29 @@
 # Prerequisites
 You will need a macOS system for some of the preparation steps.
 
+# Getting dependencies
+
+Homebrew:
+```sh
+brew install ninja pixman lzfse
+```
+
+Linux:
+```sh
+sudo apt-get update
+sudo apt-get install -y git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev libtasn1-dev ninja-build build-essential cmake
+
+#lzfse
+git clone https://github.com/lzfse/lzfse
+cd lzfse
+mkdir build
+cd build
+cmake ..
+make
+make install
+cd ..
+```
+
 # Building QEMU
 
 ```sh
