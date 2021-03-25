@@ -15,6 +15,7 @@
   - [ ] Guarded Execution (PPL GL1)
       - [x] GENTER/GEXIT
       - [ ] Page table?
+  - [ ] KASLR
   - [ ] APRR
   - [ ] PAC
   - [ ] SART
