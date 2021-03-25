@@ -1,19 +1,20 @@
 - [x] Kernel boot to userspace
    - [x] launchd
-   - [ ] console shell
+   - [x] console shell
 
 - Devices
    - [x] UART
    - [x] AIC
    - [x] NVMe
    - [ ] USB
+   - [ ] AES Accelerator
    - [ ] Framebuffer
 
 - Hardware/Architecture security mitigations
   - [x] VMSA_LOCK_EL1
   - [ ] Guarded Execution (PPL GL1)
       - [x] GENTER/GEXIT
-      - [ ] MMU protections
+      - [ ] Page table?
   - [ ] APRR
   - [ ] PAC
   - [ ] SART
