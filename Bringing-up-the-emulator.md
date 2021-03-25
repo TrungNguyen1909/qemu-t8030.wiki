@@ -71,19 +71,108 @@ hdiutil detach /Volumes/AzulSeed18A5351d.arm64eUpdateRamDisk
 
 This step is temporary as this is not enough to create a usable system.
 
+## Convert the disk image
 ```sh
-#convert
 hdiutil convert 038-44337-083.dmg -format UDRW -tgtimagekey diskimage-class=CRawDiskImage -o disk.1
 mv disk.1.dmg disk.1
-#resize
+```
+
+## Resize the disk image
+```sh
 hdiutil resize -size 12G -imagekey diskimage-class=CRawDiskImage disk.1
-#mount
+```
+
+## Mount the disk image
+```sh
 hdiutil attach -imagekey diskimage-class=CRawDiskImage disk.1
 #enable ownership
 sudo diskutil enableownership /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
-#decompress (might take a while)
+```
+
+## Decompress the disk image (might take a while)
+```sh
 sudo afscexpand /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
-#unmount
+```
+
+## Create Preboot and Data Volumes (disk3 is the APFS Volume)
+```sh
+sudo newfs_apfs -v Preboot -o role=b -e -A disk3
+sudo newfs_apfs -v Data -o role=d -e -A disk3
+```
+
+## Create needed folders
+```sh
+sudo mkdir -p /Volumes/AzulSeed18A5351d.N104N841DeveloperOS/private/preboot/000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/usr/standalone/firmware
+sudo mkdir -p /Volumes/AzulSeed18A5351d.N104N841DeveloperOS/private/var/hardware/FactoryData/System/Library/Caches/com.apple.factorydata
+```
+
+## Add binpack
+```sh
+curl -LO https://github.com/pwn20wndstuff/Undecimus/raw/master/Undecimus/resources/binpack64-256.tar.lzma
+mkdir binpack64
+tar xvf binpack64-256.tar.lzma -C binpack64
+sudo cp -R binpack64 /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+```
+
+## Create trustcache
+
+### Bundled trustcache
+```sh
+python3 xnu-qemu-arm64-tools/bootstrap_scripts/dump_trustcache.py Firmware/038-44337-083.dmg.trustcache.out | grep cdhash | cut -d' ' -f2 > tchashes
+```
+
+### binpack trustcache
+```sh
+for filename in $(find binpack64/  -type f); do jtool --sig --ent $filename 2>/dev/null; done | grep CDHash | cut -d' ' -f6 | cut -c 1-40 >> ./tchashes
+```
+
+### Serialize
+```sh
+python3 xnu-qemu-arm64-tools/bootstrap_scripts/create_trustcache.py tchashes static_tc
+```
+
+## Configure LaunchDaemons
+
+- Copy `/Volumes/AzulSeed18A5351d.N104N841DeveloperOS/System/Library/xpc/launchd.plist` to somewhere else to work with.
+- Convert to xml1 format: `plutil -convert xml1 /path/to/launchd.plist`
+- Use Xcode or your preferred xml editor
+  - Remove all entries in `LaunchDaemons` (may be optional)
+  - Add an entry for bash in `LaunchDaemons`
+```xml
+		<key>/System/Library/LaunchDaemons/bash.plist</key>
+		<dict>
+			<key>EnablePressuredExit</key>
+			<false/>
+			<key>Label</key>
+			<string>com.apple.bash</string>
+			<key>POSIXSpawnType</key>
+			<string>Interactive</string>
+			<key>ProgramArguments</key>
+			<array>
+				<string>/binpack64/bin/bash</string>
+			</array>
+			<key>RunAtLoad</key>
+			<true/>
+			<key>StandardErrorPath</key>
+			<string>/dev/console</string>
+			<key>StandardInPath</key>
+			<string>/dev/console</string>
+			<key>StandardOutPath</key>
+			<string>/dev/console</string>
+			<key>Umask</key>
+			<integer>0</integer>
+			<key>UserName</key>
+			<string>root</string>
+		</dict>
+```
+
+- Copy back
+```sh
+sudo cp /path/to/launchd.plist /Volumes/AzulSeed18A5351d.N104N841DeveloperOS/System/Library/xpc/launchd.plist
+```
+
+## Unmount the disk image
+```
 hdiutil detach /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
 ```
 
@@ -97,7 +186,7 @@ qemu-img create nvram 1048560
 
 ## Boot from NAND
 ```sh
-qemu-t8030/build/qemu-system-aarch64 -s -M t8030,kernel-filename=kernelcache.research.iphone12b,dtb-filename=Firmware/all_flash/DeviceTree.n104ap.im4p,kern-cmd-args="debug=0x8 kextlog=0xffff serial=2 -v nvme=0xffff rd=disk0s1 cpus=1",ramdisk-filename=038-44087-125.dmg.out,xnu-ramfb=on,trustcache-filename=Firmware/038-44337-083.dmg.trustcache \
+qemu-t8030/build/qemu-system-aarch64 -s -M t8030,kernel-filename=kernelcache.research.iphone12b,dtb-filename=Firmware/all_flash/DeviceTree.n104ap.im4p,kern-cmd-args="debug=0x8 kextlog=0xffff serial=2 -v nvme=0xffff rd=disk0s1 cpus=1 launchd_unsecure_cache=1",ramdisk-filename=038-44087-125.dmg.out,xnu-ramfb=on,trustcache-filename=static_tc \
 -cpu max -smp 1 \
 -m 4G -serial mon:stdio \
 -drive file=disk.1,format=raw,if=none,id=drive.1 \
