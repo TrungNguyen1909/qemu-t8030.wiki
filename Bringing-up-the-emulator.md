@@ -192,7 +192,7 @@ qemu-t8030/build/qemu-system-aarch64 -s -M t8030,kernel-filename=kernelcache.res
 -drive file=disk.1,format=raw,if=none,id=drive.1 \
 -device nvme-ns,drive=drive.1,bus=nvme-bus.0,nsid=1,nstype=1 \
 -drive file=nvram,if=none,format=raw,id=nvram \
--device nvme-ns,drive=nvram,bus=nvme-bus.0,nsid=5,nstype=5
+-device nvme-ns,drive=nvram,bus=nvme-bus.0,nsid=5,nstype=5,id=nvram
 ```
 
 ## Boot from Ramdisk
@@ -203,5 +203,5 @@ qemu-t8030/build/qemu-system-aarch64 -s -M t8030,kernel-filename=kernelcache.res
 -drive file=disk.1,format=raw,if=none,id=drive.1 \
 -device nvme-ns,drive=drive.1,bus=nvme-bus.0,nsid=1,nstype=1 \
 -drive file=nvram,if=none,format=raw,id=nvram \
--device nvme-ns,drive=nvram,bus=nvme-bus.0,nsid=5,nstype=5
+-device nvme-ns,drive=nvram,bus=nvme-bus.0,nsid=5,nstype=5,id=nvram
 ```
