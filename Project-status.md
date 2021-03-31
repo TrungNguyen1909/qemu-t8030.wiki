@@ -12,6 +12,8 @@
       - [ ] A forked version of usbmuxd that runs USB-over-TCP
    - [ ] AES Accelerator
    - [ ] Framebuffer
+   - [ ] SPMI
+      - [ ] RTC
 
 - Hardware/Architecture security mitigations
   - [x] VMSA_LOCK_EL1
