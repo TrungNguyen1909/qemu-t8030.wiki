@@ -1,12 +1,15 @@
 - [x] Kernel boot to userspace
    - [x] launchd
    - [x] console shell
+   - [ ] restore
 
 - Devices
    - [x] UART
    - [x] AIC
    - [x] NVMe
-   - [ ] USB
+   - [ ] USB (over TCP)
+      - [ ] Synopsys OTG Device mode emulation
+      - [ ] A forked version of usbmuxd that runs USB-over-TCP
    - [ ] AES Accelerator
    - [ ] Framebuffer
 
