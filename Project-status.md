@@ -7,8 +7,12 @@
    - [x] UART
    - [x] AIC
    - [x] NVMe
+   - [ ] GPIO
    - [ ] USB (over TCP)
-      - [ ] Synopsys OTG Device mode emulation
+      - [x] Device Tree
+      - [ ] Tristar
+      - [ ] Synopsys USB OTG Device mode emulation
+      - [ ] USB-over-TCP bus
       - [ ] A forked version of usbmuxd that runs USB-over-TCP
    - [ ] AES Accelerator
    - [ ] Framebuffer
