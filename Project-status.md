@@ -1,14 +1,14 @@
 - [x] Kernel boot to userspace
    - [x] launchd
-   - [x] console shell
-   - [ ] restore
+   - [x] Console shell
+   - [ ] Restore
 
 - Devices
    - [x] UART
    - [x] AIC
    - [x] NVMe
    - [ ] GPIO
-   - [ ] USB (over TCP)
+   - [ ] USB OTG (over TCP)
       - [x] Device Tree
       - [ ] Tristar
       - [ ] Synopsys USB OTG Device mode emulation
@@ -18,6 +18,7 @@
    - [ ] Framebuffer
    - [ ] SPMI
       - [ ] RTC
+      - [ ] Power off/Reboot
 
 - Hardware/Architecture security mitigations
   - [x] VMSA_LOCK_EL1
