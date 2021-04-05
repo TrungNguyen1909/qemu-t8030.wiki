@@ -8,6 +8,7 @@
    - [x] AIC
    - [x] NVMe
    - [ ] GPIO
+   - [ ] I2C
    - [ ] USB OTG (over TCP)
       - [x] Device Tree
       - [ ] Tristar
