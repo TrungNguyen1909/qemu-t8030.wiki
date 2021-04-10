@@ -7,7 +7,7 @@
    - [x] UART
    - [x] AIC
    - [x] NVMe
-   - [ ] GPIO
+   - [x] GPIO
    - [ ] I2C
    - [ ] USB OTG (over TCP)
       - [x] Device Tree
