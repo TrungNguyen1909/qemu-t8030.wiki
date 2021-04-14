@@ -6,7 +6,7 @@
 - Devices
    - [x] UART
    - [x] AIC
-      - [ ] May need a rewrite
+      - [ ] Rewrite
    - [x] NVMe
    - [x] GPIO
    - [ ] I2C
