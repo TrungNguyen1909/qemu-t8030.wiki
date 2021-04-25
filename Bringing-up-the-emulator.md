@@ -205,3 +205,11 @@ qemu-t8030/build/qemu-system-aarch64 -s -M t8030,kernel-filename=kernelcache.res
 -drive file=nvram,if=none,format=raw,id=nvram \
 -device nvme-ns,drive=nvram,bus=nvme-bus.0,nsid=5,nstype=5,id=nvram
 ```
+
+## Add binpack to PATH
+
+Run on iOS shell:
+
+```sh
+export PATH=$PATH:/binpack64/usr/bin:/binpack64/bin:/binpack64/usr/sbin:/binpack64/sbin
+```
