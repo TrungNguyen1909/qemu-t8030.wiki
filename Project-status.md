@@ -15,8 +15,8 @@
       - [x] Device Tree
       - [ ] Tristar
       - [ ] Synopsys USB OTG Device mode emulation
-      - [ ] USB-over-TCP bus
-      - [ ] A forked version of usbmuxd that runs USB-over-TCP
+      - [ ] USB/IP bus
+      - [ ] A forked version of usbmuxd that runs USB/IP
    - [ ] AES Accelerator
    - [ ] Framebuffer
    - [ ] SPMI
