@@ -14,6 +14,7 @@
    - [ ] USB OTG (over TCP)
       - [x] Device Tree
       - [ ] Tristar
+         - [x] I2C communication
       - [ ] Synopsys USB OTG Device mode emulation
       - [ ] USB/IP bus
       - [ ] A forked version of usbmuxd that runs USB/IP
