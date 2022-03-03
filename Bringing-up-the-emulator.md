@@ -17,7 +17,7 @@ pip3 install pyasn1
 ### macOS Homebrew
 
 ```sh
-brew install libtasn1 meson ninja pixman lzfse jtool2 jq
+brew install libtasn1 meson ninja pixman lzfse jtool2 jq coreutils
 ```
 
 
@@ -40,6 +40,24 @@ Get jtool2 from the [jtool2's official website](http://newosxbook.com/tools/jtoo
 
 There is a `jtool2.ELF64` inside the package.
 
+### Install lzfse
+
+For Linux, follow the step below to install lzfse.
+
+For macOS, you can install lzfse from Homebrew.
+However, there are some problems building when Homebrew uses `/opt` prefix (M1 systems).
+
+If you have issues regarding LZFSE, try installing it from sources like below.
+
+```sh
+git clone https://github.com/lzfse/lzfse
+cd lzfse
+mkdir build; cd build
+cmake ..
+make
+sudo make install
+cd ..
+```
 
 # Building QEMU
 
@@ -47,7 +65,7 @@ There is a `jtool2.ELF64` inside the package.
 git clone https://github.com/TrungNguyen1909/qemu-t8030
 cd qemu-t8030
 mkdir build; cd build
-../configure --target-list=aarch64-softmmu,x86_64-softmmu --disable-capstone --disable-slirp
+../configure --target-list=aarch64-softmmu,x86_64-softmmu --disable-capstone --disable-slirp --enable-lzfse
 make -j$(nproc)
 ```
 
