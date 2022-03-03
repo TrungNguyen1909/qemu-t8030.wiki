@@ -16,6 +16,8 @@ You can use any QEMU Linux VM. Example below uses Arch Linux installer ISO
 
 Start an iOS QEMU instance, which will automatically connect to unix socket `/tmp/usbqemu`.
 
+**ATTENTION**: You must always start the Linux companion VM first.
+
 ## Connect to iOS VM
 
 From inside the Linux VM, you can access to the iOS VM over USB like a real device.
