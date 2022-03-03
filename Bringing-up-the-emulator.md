@@ -157,6 +157,8 @@ Don't forget that `-snapshot` can be used to prevent filesystem corruptions on r
 
 `-smp` can be set up to 6 CPUs.
 
+`-m` can go up to 4GB of RAM.
+
 ## Auto boot
 
 This will put the device into Restore mode on the first run and boot to NAND after restore completed
@@ -167,7 +169,7 @@ qemu-t8030/build/qemu-system-aarch64 -s -M t8030,trustcache-filename=Firmware/03
 -dtb Firmware/all_flash/DeviceTree.n104ap.im4p \
 -append "debug=0x14e kextlog=0xffff serial=3 -v" \
 -initrd 038-44135-124.dmg \
--cpu max -smp 2 \
+-cpu max -smp 4 \
 -m 4G -serial mon:stdio \
 -drive file=nvme.1,format=raw,if=none,id=drive.1 \
 -device nvme-ns,drive=drive.1,bus=nvme-bus.0,nsid=1,nstype=1,logical_block_size=4096,physical_block_size=4096 \
