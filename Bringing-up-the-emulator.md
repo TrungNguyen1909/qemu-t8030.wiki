@@ -222,9 +222,11 @@ qemu-t8030/build/qemu-system-aarch64 -s -M s8000 \
 
 ## Stop the emulator
 
-Connect to the monitor at `localhost:1235` and use the `q` command, the `shutdown` command is not yet supported.
+If you have a shell, use the command `halt` to shutdown the device gracefully.
 
-As such, to avoid filesystem corruptions on the NAND, run this command after the `wdog: reset system` (will appear when iOS reboots) and before the NAND mounts.
+Connect to the monitor at `localhost:1235` and use the `q` command to force quit.
+
+As such, to avoid filesystem corruptions on the NAND, consider using the `-snapshot` flag to run without saving changes to your disk.
 
 ----
 # Connect to iOS emulator over USB
