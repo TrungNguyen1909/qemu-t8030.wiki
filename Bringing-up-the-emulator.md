@@ -51,6 +51,7 @@ mkdir build; cd build
 make -j$(nproc)
 ```
 
+Continue at [this part](##Boot-S8000-SecureROM) if you want to emulate iPhone 6s SecureROM.
 
 # Getting iOS firmware
 
@@ -311,6 +312,25 @@ qemu-t8030/build/qemu-system-aarch64 -s -M t8030,trustcache-filename=static_tc,b
 -device nvme-ns,drive=drive.1,bus=nvme-bus.0,nsid=1,nstype=1,logical_block_size=4096,physical_block_size=4096 \
 -drive file=nvram,if=none,format=raw,id=nvram \
 -device apple-nvram,drive=nvram,bus=nvme-bus.0,nsid=5,nstype=5,id=nvram,logical_block_size=4096,physical_block_size=4096
+```
+
+## Boot S8000 SecureROM
+
+You need to get the SecureROM of the S8000 (production) board from [securerom.fun](http://securerom.fun)
+
+You will also need its DeviceTree from an iPhone 6s IPSW, I tried [this version](https://www.theiphonewiki.com/wiki/Azul_18A373_(iPhone8,1)) and it works just fine.
+
+The path to the DeviceTree file in the IPSW is `Firmware/all_flash/DeviceTree.n71ap.im4p`
+
+The command to emulate S8000 SecureROM is below:
+```sh
+qemu-t8030/build/qemu-system-aarch64 -s -M s8000 \
+-bios "s8000/SecureROM for s8000si, iBoot-2234.0.0.3.3" \
+-dtb DeviceTree.n71ap.im4p \
+-cpu max -smp 1 -nographic \
+-d unimp,guest_errors \
+-m 4G -serial mon:stdio \
+-monitor telnet:127.0.0.1:1235,server,nowait
 ```
 
 ## Stop the emulator
