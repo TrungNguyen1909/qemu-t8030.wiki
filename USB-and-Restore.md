@@ -80,17 +80,22 @@ sudo make install
 
 ### Creating APTicket
 
-If the iOS version you are trying to restore is still signed, it is okay to use [tsschecker](https://github.com/1Conan/tsschecker) to fetch the SHSH2 blobs. Then extract the data from the `APImg4Ticket` field of the blob (plist) and save it at `root_ticket.der`
+If the iOS version you are trying to restore is still signed, it is okay to use [tsschecker](https://github.com/1Conan/tsschecker) to fetch the SHSH2 blobs and save as `ticket.shsh2`. The ECID should be `1122334455667788`.
 
-Otherwise, you can use my script to do that.
+A sample ticket is also provided in the `bootstrap_scripts` folder for your ease.
+
+
+You can use my script to forge a APTicket.
 
 ```sh
 python3 qemu-t8030-tools/bootstrap_scripts/create_apticket.py n104ap BuildManifest.plist ticket.shsh2 root_ticket.der
 ```
 
-A sample ticket is also provided in the `bootstrap_scripts` folder for your ease.
-
 **DO NOT** modify the `root_ticket.der` until you restore again. It is required even after the restore completed.
+
+In before someone ask if this works on a real device:
+- We don't have to go through Secure Boot checks
+- `restored` ignores TSS errors on DEV board (i.e. N104DEV).
 
 ### Restore
 
