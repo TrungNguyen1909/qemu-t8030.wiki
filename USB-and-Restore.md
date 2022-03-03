@@ -101,7 +101,7 @@ In before someone ask if this works on a real device:
 
 ### Restore
 
-With the `root_ticket.der` and the ipsw inside the Linux VM. Start up the iOS emulator using the command from [Auto boot](#auto-boot)
+With the `root_ticket.der` and the ipsw inside the Linux VM. Start up the iOS emulator using the command from [Auto boot](../Bringing-up-the-emulator#auto-boot)
 
 Then when you saw something like `could not receive message`, run the following command in the Linux VM to start the restore process.
 
