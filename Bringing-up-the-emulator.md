@@ -17,7 +17,7 @@ pip3 install pyasn1
 ### macOS Homebrew
 
 ```sh
-brew install libtasn1 meson ninja pixman lzfse jtool2 jq coreutils
+brew install libtasn1 meson ninja pixman jtool2 jq coreutils
 ```
 
 
@@ -25,15 +25,6 @@ brew install libtasn1 meson ninja pixman lzfse jtool2 jq coreutils
 ```sh
 sudo apt update
 sudo apt install -y git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev libtasn1-dev ninja-build build-essential cmake
-
-# install lzfse
-git clone https://github.com/lzfse/lzfse
-cd lzfse
-mkdir build; cd build
-cmake ..
-make
-sudo make install
-cd ..
 ```
 
 Get jtool2 from the [jtool2's official website](http://newosxbook.com/tools/jtool.html).
@@ -44,7 +35,7 @@ There is a `jtool2.ELF64` inside the package.
 
 For Linux, follow the step below to install lzfse.
 
-For macOS, you can install lzfse from Homebrew.
+For macOS, you can install lzfse from Homebrew **ONLY** if you are running an Intel.
 However, there are some problems building when Homebrew uses `/opt` prefix (M1 systems).
 
 If you have issues regarding LZFSE, try installing it from sources like below.
@@ -88,7 +79,7 @@ unzip ../iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw
 # Getting precompiled system binaries
 
 ```shell
-export STRAP_URL=$(curl https://assets.checkra.in/loader/config.json | jq ".core_bootstrap_tar" | cut -d '"' -f 2)
+export STRAP_URL=$(curl https://assets.checkra.in/loader/config.json | jq -r ".core_bootstrap_tar")
 wget $STRAP_URL
 mkdir strap
 tar xf strap.tar.lzma -C strap
