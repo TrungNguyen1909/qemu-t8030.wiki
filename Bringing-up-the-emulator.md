@@ -51,7 +51,7 @@ mkdir build; cd build
 make -j$(nproc)
 ```
 
-Continue at [this part](##Boot-S8000-SecureROM) if you want to emulate iPhone 6s SecureROM.
+Continue at [this part](#Boot-S8000-SecureROM) if you want to emulate iPhone 6s SecureROM.
 
 # Getting iOS firmware
 
