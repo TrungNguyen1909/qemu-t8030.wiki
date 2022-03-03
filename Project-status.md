@@ -1,7 +1,9 @@
-- [x] Kernel boot to userspace
+- Milestones
+   - [x] Kernel boot to userspace
    - [x] launchd
    - [x] Console shell
-   - [ ] Restore
+   - [x] iOS 15 support
+   - [x] Restore
 
 - Devices
    - [x] UART
@@ -10,27 +12,37 @@
    - [x] GPIO
    - [x] I2C
       - [x] Soft I2C
-      - [ ] HW I2C
-   - [ ] USB OTG (over TCP)
+      - [x] HW I2C
+   - [ ] USB (over UNIX socket)
       - [x] Device Tree
-      - [ ] Tristar
-         - [x] I2C communication
-      - [ ] Synopsys USB OTG Device mode emulation
-      - [ ] USB/IP bus
-      - [ ] A forked version of usbmuxd that runs USB/IP
-   - [ ] AES Accelerator
+      - [x] DWC2 Gadget mode emulation
+      - [x] USB over UNIX bus
+      - [x] Support for libimobiledevice tools
+      - [ ] DWC3 emulation
+   - [x] AES Accelerator
+   - [x] Watch Dog Timer
+      - [x] Reboot
+   - [x] SPMI
+      - [x] RTC
+   - [ ] SMC
+      - [x] Shutdown
+   - [x] SPI (untested)
    - [ ] Framebuffer
-   - [ ] SPMI
-      - [ ] RTC
-      - [ ] Power off/Reboot
+   - [ ] SEP
 
 - Hardware/Architecture security mitigations
-  - [x] VMSA_LOCK_EL1
   - [ ] Guarded Execution (PPL GL1)
-      - [x] GENTER/GEXIT
-      - [ ] Page table?
+     - [x] GENTER/GEXIT
+     - [x] GXF_ABORT
+     - [ ] Register lockdown
+  - [ ] SPRR (PPL/JIT)
+     - [x] Page permission
+     - [ ] Register lockdown
+  - [ ] VMSA_LOCK_EL1
   - [ ] KASLR
-  - [ ] APRR
   - [ ] PAC
-  - [ ] SART
-  - [ ] DART
+  - [x] DART
+  - [x] SART
+
+- Other features
+  - [x] Kernel patchfinder
