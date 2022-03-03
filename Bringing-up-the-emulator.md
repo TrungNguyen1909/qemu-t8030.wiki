@@ -56,7 +56,7 @@ cd ..
 git clone https://github.com/TrungNguyen1909/qemu-t8030
 cd qemu-t8030
 mkdir build; cd build
-../configure --target-list=aarch64-softmmu,x86_64-softmmu --disable-capstone --enable-lzfse
+../configure --target-list=aarch64-softmmu,x86_64-softmmu --disable-capstone --enable-lzfse --disable-werror
 make -j$(nproc)
 ```
 
