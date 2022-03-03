@@ -137,6 +137,10 @@ python3 qemu-t8030-tools/bootstrap_scripts/create_trustcache.py tchashes static_
 **WARNING**: This step can take up to 32GB of hard disk.
 
 
+The problem we are facing here is that macOS cannot mount a qcow2 disk image, so we have no compression.
+
+In order to modify the disk with the macOS host, we need to use a raw disk image.
+
 ```sh
 ./qemu-t8030/build/qemu-img create -f raw nvme.1 32G
 ./qemu-t8030/build/qemu-img create -f raw nvme.2 8M
