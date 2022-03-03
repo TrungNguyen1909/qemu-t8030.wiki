@@ -45,13 +45,17 @@ There is a `jtool2.ELF64` inside the package.
 
 ```sh
 git clone https://github.com/TrungNguyen1909/qemu-t8030
-cd qemu-tt8030
+cd qemu-t8030
 mkdir build; cd build
 ../configure --target-list=aarch64-softmmu,x86_64-softmmu --disable-capstone --disable-slirp
 make -j$(nproc)
 ```
 
-Continue at [this part](#Boot-S8000-SecureROM) if you want to emulate iPhone 6s SecureROM.
+# S8000 SecureROM Emulation
+
+Continue at [here](#Boot-S8000-SecureROM) if you want to emulate iPhone 6s SecureROM.
+
+The section following this is for running iOS.
 
 # Getting iOS firmware
 
