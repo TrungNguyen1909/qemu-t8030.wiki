@@ -4,6 +4,7 @@
    - [x] Console shell
    - [x] iOS 15 support
    - [x] Restore
+   - [x] S8000 SecureROM Emulation
 
 - Devices
    - [x] UART
@@ -19,6 +20,7 @@
       - [x] USB over UNIX bus
       - [x] Support for libimobiledevice tools
       - [ ] DWC3 emulation
+      - [ ] checkm8
    - [x] AES Accelerator
    - [x] Watch Dog Timer
       - [x] Reboot
