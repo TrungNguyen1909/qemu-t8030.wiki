@@ -17,7 +17,7 @@ pip3 install pyasn1
 ### macOS Homebrew
 
 ```sh
-brew install libtasn1 meson ninja pixman jtool2 jq coreutils gnutls libgcrypt pkg-config
+brew install glib libtasn1 meson ninja pixman jtool2 jq coreutils gnutls libgcrypt pkg-config
 ```
 
 
@@ -71,7 +71,7 @@ The section following this is for running iOS.
 Download and unzip [iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw](https://updates.cdn-apple.com/2020SummerSeed/fullrestores/001-35886/5FE9BE2E-17F8-41C8-96BB-B76E2B225888/iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw)
 
 ```sh
-wget https://updates.cdn-apple.com/2020SummerSeed/fullrestores/001-35886/5FE9BE2E-17F8-41C8-96BB-B76E2B225888/iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw
+curl -LO https://updates.cdn-apple.com/2020SummerSeed/fullrestores/001-35886/5FE9BE2E-17F8-41C8-96BB-B76E2B225888/iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw
 mkdir iphone; cd iphone
 unzip ../iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw
 ```
@@ -80,7 +80,7 @@ unzip ../iPhone11,8,iPhone12,1_14.0_18A5351d_Restore.ipsw
 
 ```shell
 export STRAP_URL=$(curl https://assets.checkra.in/loader/config.json | jq -r ".core_bootstrap_tar")
-wget $STRAP_URL
+curl -LO $STRAP_URL
 mkdir strap
 tar xf strap.tar.lzma -C strap
 ```
