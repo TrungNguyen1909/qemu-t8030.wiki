@@ -24,7 +24,7 @@ brew install libtasn1 meson ninja pixman jtool2 jq coreutils gnutls libgcrypt pk
 ### Linux
 ```sh
 sudo apt update
-sudo apt install -y git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev libtasn1-dev ninja-build build-essential cmake
+sudo apt install -y git libglib2.0-dev libfdt-dev libpixman-1-dev zlib1g-dev libtasn1-dev ninja-build build-essential cmake libgnutls28-dev pkg-config
 ```
 
 Get jtool2 from the [jtool2's official website](http://newosxbook.com/tools/jtool.html).
