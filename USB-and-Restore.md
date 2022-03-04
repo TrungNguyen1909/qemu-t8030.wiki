@@ -69,7 +69,7 @@ scp /path/to/file scp://root@localhost:10222/
 
 For `idevicerestore` we need to clone and patch it
 
-**ATTENTION**: upstream idevicerestore is currently broken. (See https://github.com/libimobiledevice/idevicerestore/issues/468)
+**ATTENTION**: upstream idevicerestore is currently broken. (See [this issue](https://github.com/libimobiledevice/idevicerestore/issues/468))
 
 Please apply the patches on commit 17c80a650f963be7842ef15d83e93286a0129f7a.
 
