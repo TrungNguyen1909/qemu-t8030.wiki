@@ -17,7 +17,7 @@ pip3 install pyasn1
 ### macOS Homebrew
 
 ```sh
-brew install libtasn1 meson ninja pixman jtool2 jq coreutils gnutls libgcrypt
+brew install libtasn1 meson ninja pixman jtool2 jq coreutils gnutls libgcrypt pkg-config
 ```
 
 
