@@ -5,7 +5,7 @@ After [a successful restore](#Restore-iOS-firmware), you might want to add your 
 
 ## Mount the disk image
 ```sh
-hdiutil attach -imagekey diskimage-class=CRawDiskImage nvme.1
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -blocksize 4096 nvme.1
 
 # enable ownership
 sudo diskutil enableownership /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
@@ -111,7 +111,7 @@ codesign -f -s - hello
 
 ```sh
 # attach image
-hdiutil attach -imagekey diskimage-class=CRawDiskImage nvme.1
+hdiutil attach -imagekey diskimage-class=CRawDiskImage -blocksize 4096 nvme.1
 
 # enable ownership
 sudo diskutil enableownership /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
