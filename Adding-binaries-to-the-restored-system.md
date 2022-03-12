@@ -49,7 +49,7 @@ Either use `setup-ios/launchd.plist`, or customize it from iOS firmware as follo
 - Copy `/Volumes/AzulSeed18A5351d.N104N841DeveloperOS/System/Library/xpc/launchd.plist` to somewhere else to work with.
 - Convert to xml1 format: `plutil -convert xml1 /path/to/launchd.plist`
 - Use Xcode or your preferred xml editor
-  - Remove all entries in `LaunchDaemons` (may be optional)
+  - Remove all entries in `LaunchDaemons` (may be optional, add `wdt=-1` to the boot args if you do this)
   - Add an entry for bash in `LaunchDaemons`
 ```xml
 		<key>/System/Library/LaunchDaemons/bash.plist</key>
