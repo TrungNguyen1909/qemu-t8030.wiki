@@ -28,9 +28,11 @@
       - [x] RTC
    - [ ] SMC
       - [x] Shutdown
+      - [ ] Battery
    - [x] SPI (untested)
    - [ ] Framebuffer
    - [ ] SEP
+   - [ ] GPU
 
 - Hardware/Architecture security mitigations
   - [ ] Guarded Execution (PPL GL1)
