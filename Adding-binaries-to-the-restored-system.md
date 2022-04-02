@@ -17,7 +17,7 @@ mount -urw /Volumes/System
 
 ## Rename snapshot
 
-For every installation, iOS will create a snapshot (com.apple.os.update-*) for the RootFS and will always boot from it.
+For every installation, iOS will create a snapshot (`com.apple.os.update-*`) for the RootFS and will always boot from it.
 
 For filesystem changes to show up, we need to rename that snapshot so that iOS doesn't boot from it.
 
