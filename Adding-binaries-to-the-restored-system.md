@@ -5,19 +5,38 @@ After [a successful restore](#Restore-iOS-firmware), you might want to add your 
 
 ## Mount the disk image
 ```sh
+# attach
 hdiutil attach -imagekey diskimage-class=CRawDiskImage -blocksize 4096 nvme.1
 
 # enable ownership
-sudo diskutil enableownership /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+sudo diskutil enableownership /Volumes/System
 
 # mount with RW
-mount -urw /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+mount -urw /Volumes/System
 ```
+
+## Rename snapshot
+
+For every installation, iOS will create a snapshot (com.apple.os.update-*) for the RootFS and will always boot from it.
+
+For filesystem changes to show up, we need to rename that snapshot so that iOS doesn't boot from it.
+
+Open Disk Utility, select the `System` disk image, rename the only APFS snapshot to `orig-fs`. Accept the warning.
+
+Eject the disk:
+```
+hdiutil eject /Volumes/System
+```
+
+Then follow [the steps](#Mount-the-disk-image) to remount the disk. You only need to rename the snapshot **ONCE**.
+
+
+
 
 
 ## Add precompiled system binaries
 ```sh
-sudo rsync -av strap/ /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+sudo rsync -av strap/ /Volumes/System
 ```
 
 
@@ -46,7 +65,7 @@ python3 qemu-t8030-tools/bootstrap_scripts/create_trustcache.py tchashes static_
 
 Either use `setup-ios/launchd.plist`, or customize it from iOS firmware as follows.
 
-- Copy `/Volumes/AzulSeed18A5351d.N104N841DeveloperOS/System/Library/xpc/launchd.plist` to somewhere else to work with.
+- Copy `/Volumes/System/System/Library/xpc/launchd.plist` to somewhere else to work with.
 - Convert to xml1 format: `plutil -convert xml1 /path/to/launchd.plist`
 - Use Xcode or your preferred xml editor
   - Remove all entries in `LaunchDaemons` (may be optional, add `wdt=-1` to the boot args if you do this)
@@ -81,13 +100,13 @@ Either use `setup-ios/launchd.plist`, or customize it from iOS firmware as follo
 
 - Copy back
 ```sh
-sudo cp /path/to/launchd.plist /Volumes/AzulSeed18A5351d.N104N841DeveloperOS/System/Library/xpc/launchd.plist
+sudo cp /path/to/launchd.plist /Volumes/System/System/Library/xpc/launchd.plist
 ```
 
 
 ## Unmount the disk image
 ```
-hdiutil detach /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+hdiutil detach /Volumes/System
 ```
 
 
@@ -114,16 +133,16 @@ codesign -f -s - hello
 hdiutil attach -imagekey diskimage-class=CRawDiskImage -blocksize 4096 nvme.1
 
 # enable ownership
-sudo diskutil enableownership /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+sudo diskutil enableownership /Volumes/System
 
 # mount with RW
-mount -urw /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+mount -urw /Volumes/System
 ```
 
 Then copy the signed binary to image
 
 ```sh
-sudo cp hello /Volumes/AzulSeed18A5351d.N104N841DeveloperOS/bin
+sudo cp hello /Volumes/System/bin
 ```
 
 Also copy the binary to the local `strap` directory
@@ -151,5 +170,5 @@ python3 qemu-t8030-tools/bootstrap_scripts/create_trustcache.py tchashes static_
 Finally, unmount the firmware image - now with new binary inserted
 
 ```sh
-hdiutil detach /Volumes/AzulSeed18A5351d.N104N841DeveloperOS
+hdiutil detach /Volumes/System
 ```
