@@ -21,7 +21,8 @@ For every installation, iOS will create a snapshot (`com.apple.os.update-*`) for
 
 For filesystem changes to show up, we need to rename that snapshot so that iOS doesn't boot from it.
 
-Open Disk Utility, select the `System` disk image, rename the only APFS snapshot to `orig-fs`. Accept the warning.
+Open Disk Utility, select the `System` **disk image** (**be careful** to not rename the snapshot of the host),
+rename the only APFS snapshot to `orig-fs`. Accept the warning.
 
 Eject the disk:
 ```
