@@ -24,6 +24,8 @@ For filesystem changes to show up, we need to rename that snapshot so that iOS d
 Open Disk Utility, select the `System` **disk image** (**be careful** to not rename the snapshot of the host),
 rename the only APFS snapshot to `orig-fs`. Accept the warning.
 
+<img width="848" alt="Disk Utility" src="https://user-images.githubusercontent.com/22745058/161407990-2548f4ee-ee4c-41de-a35e-33453bda5c81.png">
+
 Eject the disk:
 ```
 hdiutil eject /Volumes/System
