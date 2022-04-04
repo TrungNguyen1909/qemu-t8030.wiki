@@ -14,6 +14,10 @@ Below is our fuzzing cycle for USB.
 |:--:|
 | *Our USB fuzzing cycle* |
 
+| ![](https://user-images.githubusercontent.com/22745058/161466003-4223255f-b5d4-4a37-9725-66af7f8b7de5.png) |
+|:--:|
+| *AFL fuzzing USB* |
+
 ## Syscall Fuzzing design
 
 Our syscall fuzzing setup includes a simple userspace program that reads input from AFL and calls `socket`, `setsockopt`, `connect` and `disconnectx` syscalls.
@@ -30,4 +34,9 @@ Below is our fuzzing cycle for syscall fuzzing.
 | ![qemu-t8030-syscall-fuzzing](https://user-images.githubusercontent.com/22745058/161465794-2ee7fc95-6646-4ca2-95fc-f0ad78e13fe2.jpg) |
 |:--:|
 | *Our Syscall fuzzing cycle* |
+
+| ![](https://user-images.githubusercontent.com/22745058/161466396-366b6790-0282-4919-b0db-54ab381f187b.png) |
+|:--:|
+| *AFL fuzzing socket syscalls* |
+
  
