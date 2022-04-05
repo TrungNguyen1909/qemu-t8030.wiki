@@ -8,3 +8,11 @@
 
 <img width="777" alt="Bash shell on serial console" src="https://user-images.githubusercontent.com/22745058/161468362-5648b442-beeb-43a5-8cf5-9b4c26e1c63a.png">
 
+# iOS Restore
+
+<img width="777" alt="restoring" src="https://user-images.githubusercontent.com/22745058/161668545-1e88b5c3-c9d1-473b-9ab3-be111f78d400.png">
+
+# A9 SecureROM debugging (by @matteyeux)
+
+![twitter_FM8wIqNXoAA_f5r](https://user-images.githubusercontent.com/22745058/161668653-4391a30d-3c6d-4cd4-96aa-d0e9c25a9a39.jpg)
+
