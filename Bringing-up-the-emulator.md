@@ -224,16 +224,25 @@ You will also need its DeviceTree from an iPhone 6s IPSW, I tried [this version]
 
 The path to the DeviceTree file in the IPSW is `Firmware/all_flash/DeviceTree.n71ap.im4p`
 
+Create the NOR image if you haven't done so:
+```sh
+./qemu-t8030/build/qemu-img create -f raw s8000.nor 16M
+```
+
 The command to emulate S8000 SecureROM is below:
 ```sh
-qemu-t8030/build/qemu-system-aarch64 -s -M s8000 \
+qemu-t8030/build/qemu-system-aarch64 -s -M s8000,force-dfu=false \
 -bios "s8000/SecureROM for s8000si, iBoot-2234.0.0.3.3" \
 -dtb DeviceTree.n71ap.im4p \
 -cpu max -smp 1 -nographic \
--d unimp,guest_errors \
+-d guest_errors \
 -m 4G -serial mon:stdio \
+-drive file=s8000.nor,format=raw,if=none,id=nor \
+-device m25p128,drive=nor,bus=spi0.bus \
 -monitor telnet:127.0.0.1:1235,server,nowait
 ```
+
+You can assert the FORCE_DFU pin (enter DFU mode automatically without reading NOR) by setting `force-dfu=true`.
 
 ## Stop the emulator
 
