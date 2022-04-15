@@ -29,7 +29,8 @@
    - [ ] SMC
       - [x] Shutdown
       - [ ] Battery
-   - [x] SPI (untested)
+   - [x] SPI
+      - [x] NOR
    - [ ] Framebuffer
    - [ ] SEP
    - [ ] GPU
