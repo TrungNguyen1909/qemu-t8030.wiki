@@ -46,6 +46,9 @@
   - [ ] VMSA_LOCK_EL1
   - [ ] KASLR
   - [ ] PAC
+     - [x] Sign, authenticate pointers
+     - [x] Kernel/userspace diversifier
+     - [ ] Per-boot diversifier
   - [x] DART
   - [x] SART
 
