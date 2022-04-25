@@ -44,7 +44,7 @@
      - [x] Page permission
      - [ ] Register lockdown
   - [ ] VMSA_LOCK_EL1
-  - [ ] KASLR
+  - [x] KASLR
   - [x] PAC
      - [x] Sign, authenticate pointers
      - [x] Kernel/userspace diversifier
