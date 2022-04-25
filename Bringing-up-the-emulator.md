@@ -168,6 +168,8 @@ Don't forget that `-snapshot` can be used to prevent filesystem corruptions on r
 
 `-m` can go up to 4GB of RAM.
 
+Adding `kaslr-off=true` after a comma in the first line will disable KASLR.
+
 ## Auto boot
 
 This will put the device into Restore mode on the first run and boot to NAND after restore completed
