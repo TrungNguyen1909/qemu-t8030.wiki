@@ -69,16 +69,11 @@ scp /path/to/file scp://root@localhost:10222/
 
 For `idevicerestore` we need to clone and patch it
 
-**ATTENTION**: upstream idevicerestore is currently broken. (See [this issue](https://github.com/libimobiledevice/idevicerestore/issues/468))
-
-Please apply the patches on commit 17c80a650f963be7842ef15d83e93286a0129f7a.
-
 Run these commands on the Linux VM
 
 ```sh
 git clone https://github.com/libimobiledevice/idevicerestore.git
 cd idevicerestore
-git checkout 17c80a650f963be7842ef15d83e93286a0129f7a
 git apply /path/to/qemu-t8030-tools/libimobiledevice_patches/idevicerestore.patch
 ./autogen.sh
 make
