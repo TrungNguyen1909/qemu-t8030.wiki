@@ -74,6 +74,7 @@ Run these commands on the Linux VM
 ```sh
 git clone https://github.com/libimobiledevice/idevicerestore.git
 cd idevicerestore
+git checkout ddc0c16fd876d45ebd92e924c3124772c3a40654
 git apply /path/to/qemu-t8030-tools/libimobiledevice_patches/idevicerestore.patch
 ./autogen.sh
 make
