@@ -72,10 +72,8 @@ For `idevicerestore` we need to clone and patch it
 Run these commands on the Linux VM
 
 ```sh
-git clone https://github.com/libimobiledevice/idevicerestore.git
+git clone https://github.com/TrungNguyen1909/idevicerestore.git
 cd idevicerestore
-git checkout ddc0c16fd876d45ebd92e924c3124772c3a40654
-git apply /path/to/qemu-t8030-tools/libimobiledevice_patches/idevicerestore.patch
 ./autogen.sh
 make
 sudo make install
