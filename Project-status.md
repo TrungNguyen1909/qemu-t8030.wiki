@@ -32,6 +32,7 @@
    - [x] SPI
       - [x] NOR
    - [ ] Framebuffer
+   - [ ] Multitouch
    - [ ] SEP
    - [ ] GPU
 
