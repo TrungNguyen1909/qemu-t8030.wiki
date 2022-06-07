@@ -29,8 +29,10 @@
    - [ ] SMC
       - [x] Shutdown
       - [ ] Battery
-   - [x] SPI
+   - [ ] SPI
+      - [x] PIO Controller
       - [x] NOR
+      - [ ] DMA Controller
    - [ ] Framebuffer
    - [ ] Multitouch
    - [ ] SEP
