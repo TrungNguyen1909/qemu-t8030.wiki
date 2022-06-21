@@ -3,7 +3,9 @@
    - [x] launchd
    - [x] Console shell
    - [x] iOS 15 support
-   - [x] Restore
+   - [ ] Restore
+      -  [x] iOS 14 restore
+      -  [ ] iOS 15+ restore
    - [x] S8000 SecureROM Emulation
 
 - Devices
