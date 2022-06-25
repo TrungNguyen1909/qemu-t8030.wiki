@@ -178,7 +178,7 @@ This will put the device into Restore mode on the first run and boot to NAND aft
 qemu-t8030/build/qemu-system-aarch64 -s -M t8030,trustcache-filename=Firmware/038-44135-124.dmg.trustcache,ticket-filename=root_ticket.der \
 -kernel kernelcache.research.iphone12b \
 -dtb Firmware/all_flash/DeviceTree.n104ap.im4p \
--append "debug=0x14e kextlog=0xffff serial=3 -v" \
+-append "debug=0x14e kextlog=0xffff serial=3 -v wdt=-1" \
 -initrd 038-44135-124.dmg \
 -cpu max -smp 4 \
 -m 4G -serial mon:stdio \
