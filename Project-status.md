@@ -21,7 +21,7 @@
       - [x] DWC2 Gadget mode emulation
       - [x] USB over UNIX bus
       - [x] Support for libimobiledevice tools
-      - [ ] DWC3 emulation
+      - [x] DWC3 emulation
       - [ ] checkm8
    - [x] AES Accelerator
    - [x] Watch Dog Timer
