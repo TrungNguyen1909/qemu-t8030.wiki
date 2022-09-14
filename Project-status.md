@@ -31,10 +31,11 @@
    - [ ] SMC
       - [x] Shutdown
       - [ ] Battery
-   - [ ] SPI
+   - [x] SIO
+   - [x] SPI
       - [x] PIO Controller
       - [x] NOR
-      - [ ] DMA Controller
+      - [x] DMA Controller
    - [ ] Framebuffer
    - [ ] Multitouch
    - [ ] SEP
