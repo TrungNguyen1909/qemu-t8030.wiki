@@ -205,7 +205,7 @@ qemu-t8030/build/qemu-system-aarch64 -s -M t8030,trustcache-filename=Firmware/03
 Remove `rd=md0` boot args from the below commands if you want to boot from NAND instead of ramdisk.
 
 ```sh
-qemu-t8030/build/qemu-system-aarch64 -s -M t8030,trustcache-filename=static_tc,boot-mode=manual \
+qemu-t8030/build/qemu-system-aarch64 -s -M t8030,trustcache-filename=static_tc,boot-mode=manual,ticket-filename=root_ticket.der \
 -kernel kernelcache.research.iphone12b \
 -dtb Firmware/all_flash/DeviceTree.n104ap.im4p \
 -append "debug=0x14e kextlog=0xffff serial=3 -v rd=md0 wdt=-1" \
